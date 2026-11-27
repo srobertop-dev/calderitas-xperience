@@ -246,7 +246,11 @@
   .form-actions .btn{flex:1 1 auto;justify-content:center}
   .form .btn-ghost{color:var(--ink);border:1.5px solid var(--line);background:transparent}
   .form .btn-ghost:hover{border-color:var(--aqua)}
-  .form-msg{min-height:1.2em;margin:.7rem 0 0;font-weight:600;font-size:.9rem}
+  .form-msg{margin:.9rem 0 0;font-weight:700;font-size:.95rem;border-radius:12px;line-height:1.4}
+  .form-msg.show{padding:.85rem 1rem;animation:fmIn .25s ease}
+  .form-msg.ok{background:#E3F8F2;color:#0B6B57;border:1px solid #9FE3D3}
+  .form-msg.err{background:#FDE8E2;color:#B23A1B;border:1px solid #F3B9A8}
+  @keyframes fmIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
   .priv{margin-top:.9rem;font-size:.85rem;color:var(--muted)}
   .priv summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:.9rem}
   .priv p{margin:.5rem 0 0}
@@ -557,7 +561,7 @@
   // >>> Pega aquí la URL de tu Google Apps Script (termina en /exec) <<<
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxJSSU2RALFDpNAFDmsg-ME_-tNcokGaGLyhWYylGDZ-A59jAOgtj80SL0QNsS9MPv_/exec";
   // >>> Pega aquí tu SITE KEY de Cloudflare Turnstile <<<
-  const TURNSTILE_SITE_KEY = "0x4AAAAAAGV55eGPV_tZNfAO2f2kj7RDNls";
+  const TURNSTILE_SITE_KEY = "PEGA_AQUI_TU_SITE_KEY";
 
   /* ===== PRECIOS · EDITA SOLO AQUÍ (escribe los números sin $ ni comas) ===== */
   const PRECIOS = {
@@ -589,7 +593,7 @@
     err_correo:{es:'Escribe un correo válido.', en:'Enter a valid email.'},
     err_captcha:{es:'Completa la verificación de seguridad.', en:'Please complete the security check.'},
     ok_wa:{es:'Abriendo WhatsApp… ¡gracias! Tu solicitud también quedó registrada.', en:'Opening WhatsApp… thanks! Your request has also been logged.'},
-    ok_form:{es:'¡Gracias! Recibimos tu solicitud y te contactaremos pronto.', en:'Thanks! We received your request and will contact you soon.'}
+    ok_form:{es:'✅ ¡Listo! Recibimos tu solicitud. Te contactaremos muy pronto por teléfono o correo.', en:'✅ All set! We received your request. We\'ll contact you very soon by phone or email.'}
   };
   const ETQ = {
     tamalcab:{es:'Isla Tamalcab', en:'Isla Tamalcab'},
@@ -667,7 +671,7 @@
     }catch(e){}
   }
   function val(id){ var el=document.getElementById(id); return el ? (el.value||'').trim() : ''; }
-  function formMsg(t, ok){ var el=document.getElementById('formMsg'); if(el){ el.textContent=t; el.style.color = ok ? '#7FE3DD' : '#FFC9B8'; } }
+  function formMsg(t, ok){ var el=document.getElementById('formMsg'); if(!el) return; el.textContent=t; el.className='form-msg show '+(ok?'ok':'err'); el.style.color=''; try{ el.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} }
   function togglePriv(e){ e.preventDefault(); var d=document.getElementById('privBox'); if(d){ d.open=true; d.scrollIntoView({behavior:'smooth',block:'nearest'}); } return false; }
   function limpiarForm(){
     ['nombre','telefono','correo','fecha','mensaje'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
