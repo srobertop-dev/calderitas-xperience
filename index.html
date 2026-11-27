@@ -561,7 +561,7 @@
   // >>> Pega aquí la URL de tu Google Apps Script (termina en /exec) <<<
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxJSSU2RALFDpNAFDmsg-ME_-tNcokGaGLyhWYylGDZ-A59jAOgtj80SL0QNsS9MPv_/exec";
   // >>> Pega aquí tu SITE KEY de Cloudflare Turnstile <<<
-  const TURNSTILE_SITE_KEY = "0x4AAAAAAGV55eGPV_tZNfAO2f2kj7RDNls";
+  const TURNSTILE_SITE_KEY = "PEGA_AQUI_TU_SITE_KEY";
 
   /* ===== PRECIOS · EDITA SOLO AQUÍ (escribe los números sin $ ni comas) ===== */
   const PRECIOS = {
@@ -698,7 +698,12 @@
     logLead({canal:'formulario', idioma:LANG, nombre:nombre, tour:tour, fecha:fecha, personas:personas, telefono:telefono, correo:correo, mensaje:mensaje, 'cf-turnstile-response':token, hp:hp});
     formMsg(T.ok_form[LANG], true);
     limpiarForm(); tsReset();
-    setTimeout(function(){ if(btn) btn.disabled=false; }, 4000);
+    // tras unos segundos: subir al inicio y ocultar el aviso (solo en éxito)
+    setTimeout(function(){
+      try{ window.scrollTo({top:0, behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+      var fm=document.getElementById('formMsg'); if(fm){ fm.className='form-msg'; fm.textContent=''; }
+      if(btn) btn.disabled=false;
+    }, 5000);
   }
   function loadCounter(){
     var el=document.getElementById('visitCount');
